@@ -1,0 +1,5 @@
+MATCH path = (c:Container)-[rels*1..12]->(n:Node)
+WHERE ANY(r IN rels WHERE type(r) IN [
+"CE_SYS_PTRACE","CE_NSENTER","CE_PRIV_MOUNT","CE_MODULE_LOAD",
+"EXPLOIT_HOST_TRAVERSE","EXPLOIT_HOST_READ","EXPLOIT_HOST_WRITE"])
+RETURN c, n, rels, path;
